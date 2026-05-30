@@ -25,7 +25,7 @@ app.use(helmet());
 // ─── CORS Configuration ───────────────────────────────────────────────────────
 const allowedOrigins = [
   process.env.FRONTEND_URL || 'http://localhost:3000',
-  'https://pizza-palace-frontend.vercel.app',
+  'https://pizza-palace-git-main-harish-1411s-projects.vercel.app',
 ];
 
 app.use(cors({
