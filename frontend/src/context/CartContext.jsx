@@ -38,27 +38,36 @@ export const CartProvider = ({ children }) => {
     });
   }, []);
 
-  // ─── Update Quantity (SRS FR-CART-03) ───────────────────────────────────
-  const updateQuantity = useCallback((pizzaId, quantity) => {
-    if (quantity < 1) {
-      removeFromCart(pizzaId);
-      return;
-    }
-    setCartItems((prev) =>
-      prev.map((item) =>
-        item._id === pizzaId ? { ...item, quantity } : item
-      )
-    );
-  }, [removeFromCart]);
+// Remove from Cart
+const removeFromCart = useCallback((pizzaId) => {
+  setCartItems((prev) => {
+    const item = prev.find((i) => i._id === pizzaId);
 
-  // ─── Remove from Cart (SRS FR-CART-03) ──────────────────────────────────
-  const removeFromCart = useCallback((pizzaId) => {
-    setCartItems((prev) => {
-      const item = prev.find((i) => i._id === pizzaId);
-      if (item) toast(`${item.name} removed from cart`, { icon: '🗑️' });
-      return prev.filter((item) => item._id !== pizzaId);
-    });
-  }, []);
+    if (item) {
+      toast(`${item.name} removed from cart`, {
+        icon: '🗑️',
+      });
+    }
+
+    return prev.filter((item) => item._id !== pizzaId);
+  });
+}, []);
+
+// Update Quantity
+const updateQuantity = useCallback((pizzaId, quantity) => {
+  if (quantity < 1) {
+    removeFromCart(pizzaId);
+    return;
+  }
+
+  setCartItems((prev) =>
+    prev.map((item) =>
+      item._id === pizzaId
+        ? { ...item, quantity }
+        : item
+    )
+  );
+}, [removeFromCart]);
 
   // ─── Clear Cart ──────────────────────────────────────────────────────────
   const clearCart = useCallback(() => {
