@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../../context/AuthContext';
 import { useCart } from '../../context/CartContext';
 import {
-  FiShoppingCart, FiUser, FiLogOut, FiMenu, FiX,
+  FiShoppingCart, FiLogOut, FiMenu, FiX,
   FiHome, FiGrid, FiPackage, FiSettings,
 } from 'react-icons/fi';
 
