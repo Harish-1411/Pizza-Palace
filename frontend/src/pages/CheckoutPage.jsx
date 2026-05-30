@@ -41,7 +41,7 @@ const CheckoutPage = () => {
         deliveryAddress: address.trim(),
       };
 
-      const { data } = await orderAPI.place(orderData);
+      await orderAPI.place(orderData);
       clearCart();
       toast.success('Order placed successfully! 🍕');
       navigate('/orders');

@@ -49,7 +49,7 @@ export const CartProvider = ({ children }) => {
         item._id === pizzaId ? { ...item, quantity } : item
       )
     );
-  }, []);
+  }, [removeFromCart]);
 
   // ─── Remove from Cart (SRS FR-CART-03) ──────────────────────────────────
   const removeFromCart = useCallback((pizzaId) => {
