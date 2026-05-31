@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const BASE_URL = process.env.REACT_APP_API_URL || 'https://pizza-palace-7ekq.onrender.com/';
+const BASE_URL = process.env.REACT_APP_API_URL || 'https://pizza-palace-7ekq.onrender.com/api';
 
 // Create axios instance with base config
 const api = axios.create({
